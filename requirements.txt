@@ -1,0 +1,3 @@
+fastapi
+django
+uvicorn[standard]
