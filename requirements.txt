@@ -1,4 +1,5 @@
 fastapi
 django
 uvicorn[standard]
-SQLmodel
+sqlmodel
+psycopg2-binary
