@@ -1,5 +1,4 @@
 fastapi
-django
 uvicorn[standard]
 sqlmodel
 psycopg2-binary

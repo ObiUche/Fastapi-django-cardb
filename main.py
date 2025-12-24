@@ -1,5 +1,5 @@
 import os
-from dotnenv import load_dotenv
+from dotenv import load_dotenv
 load_dotenv()
 
 from typing import Annotated
@@ -19,7 +19,7 @@ class Car(SQLModel, table = True):
     modelYear : int
     price : float
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./cars.db")
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:password@postgres:5432/postgres")
 engine = create_engine(DATABASE_URL)
 
 def create_db_and_tables():
@@ -76,6 +76,26 @@ def delete_car(
     session.delete(car)
     session.commit()
     return {"ok": True}
+
+@app.put("/cars/{car_id}") ## PUT endpoint
+def update_car(
+    car_id: int,
+    updated_car: Car,
+    session: SessionDep):
+    car = session.get(Car, car_id)
+    if not car:
+        raise HTTPException(status_code=404, detail="Car not found")
+    car.brand = updated_car.brand
+    car.model = updated_car.model   
+    car.colour = updated_car.colour
+    car.regNum = updated_car.regNum
+    car.modelYear = updated_car.modelYear
+    car.price = updated_car.price
+    session.add(car)
+    session.commit()
+    session.refresh(car)
+    return car
+    
 
 
     
